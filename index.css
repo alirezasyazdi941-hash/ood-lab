@@ -577,6 +577,84 @@ html[dir='rtl'] .lab-telemetry-strip {
   }
 }
 
+
+/* ===== Touch / mobile responsiveness ===== */
+/* XR Blocks simulator hint cards (WASD, Drag, Click) are useless without mouse+keyboard */
+@media (pointer: coarse), (hover: none) {
+  xrblocks-simulator-overlay-instructions,
+  xrblocks-simulator-instructions,
+  xrblocks-simulator-user-instructions,
+  xrblocks-simulator-navigation-instructions,
+  xrblocks-simulator-hands-instructions {
+    display: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .lab-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .lab-brand-sub { display: none; }
+  .lab-brand-title { font-size: 13px; }
+  .lab-actions {
+    width: 100%;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .lab-actions::-webkit-scrollbar { display: none; }
+  .lab-actions .btn-hair {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    padding: 8px 10px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    min-height: 36px;
+  }
+  .lab-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: none;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .lab-nav::-webkit-scrollbar { display: none; }
+  .lab-nav-item {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .lab-panel {
+    width: calc(100% - 12px);
+    margin: 6px 6px 46px;
+    max-height: calc(100dvh - 210px);
+  }
+  .lab-telemetry-strip,
+  html[dir='rtl'] .lab-telemetry-strip {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 6px 10px;
+    gap: 14px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 10px;
+    border-inline: none;
+    border-bottom: none;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .lab-telemetry-item { flex: 0 0 auto; }
+  select, input, textarea { font-size: 16px; } /* stop iOS zoom on focus */
+  img, canvas, svg { max-width: 100%; }
+}
+
 @media print {
   body {
     background: #ffffff;
